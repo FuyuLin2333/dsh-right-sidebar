@@ -1,0 +1,16 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build artefacts that are not shipped
+*.zip
+*.log
+*.bak
+*.bak-*
+*.orig
+
+# editor / OS noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

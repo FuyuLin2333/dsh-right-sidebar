@@ -1,0 +1,85 @@
+{
+  "name": "dsh-right-sidebar",
+  "version": "0.4.0-adapted.9",
+  "description": "Right-side output dock for DSH Web, adapted for DSH 0.2.2: listing-first dock, host-side session-log collection, session-header toggle. Fork of Limitinfinitude/DSH-Right-Sidebar.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Limitinfinitude/DSH-Right-Sidebar.git"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "output-dock",
+    "sidebar"
+  ],
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "src/**/*",
+    "scripts/**/*",
+    "tools/**/*",
+    "README.md",
+    "INSTALL.zh.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "tsdown && tsc -p tsconfig.types.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest",
+    "dev": "tsdown --watch"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-client-connection": "0.1.0-rc.6",
+    "@deepseek-ai/dsh-client-locale": "0.1.0-rc.6",
+    "@deepseek-ai/dsh-client-runtime": "0.1.0-rc.6",
+    "@deepseek-ai/dsh-client-ui-slots": "0.1.0-rc.6",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.4",
+    "@types/node": "^22.20.1",
+    "@types/papaparse": "^5.5.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.7",
+    "dompurify": "^3.2.4",
+    "jsdom": "^26.1.0",
+    "lucide-react": "^0.468.0",
+    "marked": "^15.0.6",
+    "papaparse": "^5.6.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "tsdown": "^0.16.0",
+    "typescript": "^5.7.2",
+    "vitest": "^3.2.4"
+  }
+}

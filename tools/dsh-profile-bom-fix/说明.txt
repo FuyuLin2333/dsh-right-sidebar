@@ -1,0 +1,45 @@
+﻿DSH 启动崩溃修复包
+====================
+
+【症状】
+双击 DeepSeek Harness 图标后一闪就没了 / 一直打不开，目录里留下
+crash-*-host.log。日志里能看到：
+
+    Unexpected token '﻿', "﻿{ "name"... is not valid JSON
+
+【原因】
+配置目录里的 package.json 被写入了 UTF-8 BOM（文件头多了三个不可见字节
+EF BB BF）。DSH 启动时直接读取该文件并解析 JSON，Node 不会自动去掉 BOM，
+于是解析失败、Host 进程退出，整个客户端启动不了。
+常见来源：用 PowerShell 的 Set-Content / Out-File 改过这个文件，或编辑器
+保存成了 "UTF-8 with BOM"。
+
+【怎么用】
+1. 完全退出 DeepSeek Harness（右键托盘图标退出，任务管理器里不要再有
+   "DeepSeek Harness" 进程）。
+2. 双击 fix-dsh-start.cmd。
+   - 它会自动找到配置目录，去掉 BOM，并备份原文件为
+     package.json.bom-bak-<时间>。
+   - 顺便检查每个插件是否真的装好。
+3. 看到 "DONE. Start DeepSeek Harness again." 就可以重新启动 DSH。
+
+只想先看看不动文件：在本目录打开命令行，运行
+
+    powershell -ExecutionPolicy Bypass -File fix-dsh-profile-bom.ps1 -DryRun
+
+【三种结果怎么读】
+  DONE (返回码 0)   修复成功，插件都齐全，直接启动。
+  返回码 5          能启动了，但有的插件标了 MISS / SKIP：到 DSH 的插件
+                    页面重装一次那个插件即可。
+  返回码 2          那个 package.json 内容本身被写坏了（截断）。脚本不会
+                    覆盖它，需要从备份恢复：同目录下 package.json.bak 或
+                    package.json.bom-bak-* 之一。
+
+【会不会复发】
+会。如果那个插件装完后自己又用带 BOM 的方式写了一次配置，重启还会崩。
+本脚本可以反复运行，装完插件后跑一次就是一次自检。
+
+【配置目录在哪】
+默认 C:\Users\<你的用户名>\.dsh\profiles\desktop\
+如果设过 DSH_HOME 环境变量，则在 %DSH_HOME%\profiles\ 下。
+脚本两种都会自己找，不用手填。
